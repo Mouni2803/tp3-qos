@@ -1,0 +1,4 @@
+condition,run,flow,throughput_mbps,jitter_ms,loss_pct,tcp_retransmits
+qos,1,voip,0.064,0.07904772963975615,0,
+qos,1,video,3.9999,0.5309528447453434,0,
+qos,1,bulk_tcp,4.9852,,,0

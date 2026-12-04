@@ -1,0 +1,8 @@
+Mean +/- sample standard deviation
+condition,flow,n,throughput_mbps,jitter_ms,loss_pct,tcp_retransmits
+baseline,voip,5,0.060 +/- 0.001,55.556 +/- 2.599,5.640 +/- 1.330,n/a
+baseline,video,5,3.826 +/- 0.038,9.039 +/- 0.516,4.323 +/- 0.933,n/a
+baseline,bulk_tcp,5,5.170 +/- 0.103,n/a,n/a,360.200 +/- 81.751
+qos,voip,5,0.064 +/- 0.000,0.165 +/- 0.093,0.000 +/- 0.000,n/a
+qos,video,5,4.000 +/- 0.000,0.756 +/- 0.108,0.000 +/- 0.000,n/a
+qos,bulk_tcp,5,4.390 +/- 0.367,n/a,n/a,1081.400 +/- 12.198

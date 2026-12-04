@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 
 results = Path(__file__).resolve().parent.parent / "results"
 files = [
-    results / "baseline_5runs_30s.csv",
-    results / "qos_5runs_30s.csv",
+    results / "baseline_5runs_60s.csv",
+    results / "qos_5runs_60s.csv",
 ]
 data = pd.concat([pd.read_csv(path) for path in files], ignore_index=True)
 means = data.groupby(["flow", "condition"]).mean(numeric_only=True)
@@ -31,8 +31,8 @@ for ax, (metric, title, flows) in zip(axes.flat, plots):
     ax.grid(axis="y", alpha=0.3)
     ax.legend(title="Condition")
 
-fig.suptitle("Baseline vs QoS: five concurrent-flow runs")
+fig.suptitle("Baseline vs QoS: five 60-second concurrent-flow runs")
 fig.tight_layout()
-output = results / "baseline_vs_qos.png"
+output = results / "baseline_vs_qos_60s.png"
 fig.savefig(output, dpi=180, bbox_inches="tight")
 print("Saved graph to", output)

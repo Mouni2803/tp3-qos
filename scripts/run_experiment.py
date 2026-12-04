@@ -24,7 +24,7 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--condition", choices=("baseline", "qos"), required=True)
     parser.add_argument("--runs", type=int, default=1)
-    parser.add_argument("--duration", type=int, default=10)
+    parser.add_argument("--duration", type=int, default=60)
     parser.add_argument("--qos-script", default=None)
     parser.add_argument("--scenario", choices=("all", "realtime"), default="all")
     args = parser.parse_args()

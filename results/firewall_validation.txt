@@ -1,0 +1,10 @@
+Chain TP3_QOS_FW (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1      284 49454 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0           
+3        1    60 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.0.5.21            tcp dpt:5201
+4        1    32 ACCEPT     udp  --  *      *       0.0.0.0/0            10.0.5.21            udp dpt:5201
+5        0     0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.0.5.22            tcp dpt:5202
+6        0     0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.0.5.22            udp dpt:5202
+7        0     0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.0.5.23            tcp dpt:5203
+8        2   120 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
