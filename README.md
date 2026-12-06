@@ -1,25 +1,45 @@
 # Mininet QoS TP3
 
+Software-based QoS in Mininet using DSCP classification, HTB scheduling, firewall access control, and monitoring.
+
+**Author:** Mounika Gopi (pg64009@uminho.pt)  
+**Course:** Qualidade de Serviço na Internet (QoSI), Universidade do Minho, 2026/27  
+**Project:** Individual
+
 This project compares baseline traffic with HTB QoS on the 10 Mbit/s bottleneck link through virtual gateway `g1`.
+
+## Topology
+
+```text
+h1 (VoIP)  -+                                  +- srv1: UDP 5201, 64 Kbit/s
+h2 (Video) -+- s1 - g1 --(10 Mbit/s)-- s2 -----+- srv2: UDP 5202, 4 Mbit/s
+h3 (Bulk)  -+                                  +- srv3: TCP 5203, greedy
+```
 
 ## Traffic
 
-- VoIP: UDP port 5201, 64 Kbit/s
-- Video: UDP port 5202, 4 Mbit/s
+- VoIP: UDP port 5201 at 64 Kbit/s
+- Video: UDP port 5202 at 4 Mbit/s
 - Bulk data: TCP port 5203
 
 ## QoS modules
 
-The `scripts/qos_htb.sh` script sources these modules:
+The `scripts/qos_htb.sh` script runs these modules in order:
 
-- `classify_dscp.sh` identifies flows by protocol and port and applies DSCP markings.
+- `classify_dscp.sh` identifies flows by protocol and port, then marks VoIP as EF and video as AF41. Bulk traffic uses the default marking.
 - `firewall_allow_flows.sh` configures access rules for the test traffic.
-- `schedule_htb_dscp.sh` installs HTB classes on `g1-eth1`. Its filters match IP TOS/DSCP values: `0xb8` maps to class `1:10` and `0x88` maps to class `1:20`.
+- `schedule_htb_dscp.sh` installs HTB classes on `g1-eth1`. Its filters match IP TOS/DSCP values: `0xb8` maps to class `1:10`, and `0x88` maps to class `1:20`.
 - `monitor_classes.sh` records HTB class counters.
 
-## Reproduce the five-run comparison
+DSCP EF (`0x2e`) and AF41 (`0x22`) appear in the TOS byte as `0xb8` and `0x88`, respectively.
 
-Run from the repository root. The `all` scenario includes VoIP, video, and bulk TCP traffic.
+## Requirements
+
+Ubuntu VM with Mininet, Open vSwitch, iperf3, iproute2 (`tc`), iptables, Python 3, matplotlib, and pandas. Run the experiment commands with `sudo`.
+
+## Five-run comparison
+
+Run these commands from the repository root. The `all` scenario includes VoIP, video, and bulk TCP traffic.
 
 ```bash
 sudo mn -c
@@ -27,21 +47,41 @@ sudo python3 scripts/run_experiment.py --condition baseline --scenario all --run
 
 sudo mn -c
 sudo python3 scripts/run_experiment.py --condition qos --qos-script ./scripts/qos_htb.sh --scenario all --runs 5 --duration 30
+```
+
 ## Realtime control
 
-This short control runs VoIP and video without bulk TCP:
+The `realtime` scenario runs VoIP and video without bulk TCP. These five-run, 30-second results are also stored in `results/`.
 
 ```bash
 sudo mn -c
-sudo python3 scripts/run_experiment.py --condition baseline --scenario realtime --runs 1 --duration 10
+sudo python3 scripts/run_experiment.py --condition baseline --scenario realtime --runs 5 --duration 30
 
 sudo mn -c
-sudo python3 scripts/run_experiment.py --condition qos --qos-script ./scripts/qos_htb.sh --scenario realtime --runs 1 --duration 10
-The results directory also contains five-run, 30-second realtime results.
+sudo python3 scripts/run_experiment.py --condition qos --qos-script ./scripts/qos_htb.sh --scenario realtime --runs 5 --duration 30
+```
 
 ## Results and plots
 
-CSV files, iperf3 JSON files, and HTB class counters are stored under `results/`. Run this command to regenerate the current comparison plot:
+CSV files, iperf3 JSON files, and HTB class counters are stored under `results/`. Regenerate the comparison plot with:
 
 ```bash
-sudo python3 scripts/plot_results.py
+python3 scripts/plot_results.py
+```
+
+The following values are the means from five 30-second runs of the `all` scenario, without netem impairment. Standard deviations are not included.
+
+| Metric | Baseline | HTB QoS |
+|---|---:|---:|
+| VoIP jitter (ms) | 55.556 | 0.165 |
+| VoIP loss (%) | 5.640 | 0 |
+| Video jitter (ms) | 9.039 | 0.756 |
+| Video loss (%) | 4.323 | 0 |
+| Bulk TCP throughput (Mbit/s) | 5.170 | 4.390 |
+
+In these runs, QoS improved the measured VoIP and video results while bulk TCP throughput was lower. Firewall evidence, including the allowed port 5201 test and blocked port 5999 test, is saved in [results/firewall_validation.txt](results/firewall_validation.txt).
+
+## Limitations
+
+The experiment runs inside a VM, so timings may differ from those on a physical network. All functions run on one gateway; they are not deployed as separate containerized VNFs. The results cover one link rate and one traffic mix. Loss can still occur under netem impairment or overload.
+
