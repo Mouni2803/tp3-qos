@@ -3,7 +3,8 @@
 Software-based QoS in Mininet using DSCP classification, HTB scheduling, firewall access control, and monitoring.
 
 **Author:** Mounika Gopi (pg64009@uminho.pt)  
-**Course:** Qualidade de Servi�o na Internet (QoSI), Universidade do Minho, 2026/27  
+**Course:** Qualidade de Serviço na Internet (QoSI), Universidade do Minho, 2026/27
+
 **Project:** Individual
 
 This project compares baseline traffic with HTB QoS on the 10 Mbit/s bottleneck link through virtual gateway `g1`.
@@ -83,7 +84,7 @@ In these runs, QoS improved the measured VoIP and video results while bulk TCP t
 
 ## Limitations
 
-The experiment runs inside a VM, so timings may differ from those on a physical network. All functions run on one gateway; they are not deployed as separate containerized VNFs. The results cover one link rate and one traffic mix. Loss can still occur under netem impairment or overload.
+The experiment runs inside a VM, so timings may differ from those on a physical network. All functions run on one gateway; they are not deployed as separate containerized VNFs. The experiments use one bottleneck rate with varying traffic loads. Loss can still occur under netem impairment or overload.
 
 
 ## Tuning observations
@@ -101,3 +102,40 @@ Current HTB rates: VoIP 1, video 3, bulk 1 Mbit/s; all ceilings 10 Mbit/s. A sav
 ## Ping class validation
 
 An isolated ping test sent 10 ICMP packets. The DSCP EF marking rule and HTB class `1:10` each counted 10 packets. All pings succeeded. See [validation evidence](results/ping_class_validation.txt).
+
+## Final RTT, load sweep and netem
+
+Each trial lasted 20 seconds with concurrent traffic and ping. Baseline ping used TOS 0; QoS ping used TOS 0xb8. Values are mean and sample SD across runs.
+
+### RTT: five runs per condition
+
+| Condition | RTT (ms) |
+|---|---:|
+| baseline | 843.821 ± 23.127 |
+| qos | 0.157 ± 0.127 |
+
+### Video load sweep
+
+| Condition | Video Mbit/s | RTT ms | Video loss % |
+|---|---:|---:|---:|
+| baseline | 2 | 792.341 ± 43.252 | 9.934 ± 0.305 |
+| baseline | 4 | 818.537 ± 7.417 | 7.380 ± 0.777 |
+| baseline | 6 | 909.898 ± 8.750 | 5.838 ± 0.710 |
+| baseline | 8 | 998.228 ± 24.993 | 5.662 ± 2.889 |
+| qos | 2 | 0.118 ± 0.110 | 0.000 ± 0.000 |
+| qos | 4 | 0.062 ± 0.009 | 0.000 ± 0.000 |
+| qos | 6 | 0.063 ± 0.016 | 0.000 ± 0.000 |
+| qos | 8 | 0.068 ± 0.008 | 0.000 ± 0.000 |
+
+![RTT](results/final_sweep/rtt_ms_vs_load.png)
+
+![Video loss](results/final_sweep/video_loss_pct_vs_load.png)
+
+### Netem: three runs per condition
+
+Client egress: 20 ms delay, 5 ms jitter and 1% loss.
+
+| Condition | RTT ms | Video loss % | Bulk Mbit/s |
+|---|---:|---:|---:|
+| baseline | 39.551 ± 1.852 | 0.912 ± 0.015 | 5.219 ± 0.084 |
+| qos | 20.281 ± 0.219 | 1.028 ± 0.104 | 5.116 ± 0.177 |
