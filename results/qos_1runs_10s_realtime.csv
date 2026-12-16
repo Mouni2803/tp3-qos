@@ -1,3 +1,5 @@
 condition,run,flow,throughput_mbps,jitter_ms,loss_pct,tcp_retransmits
 qos,1,voip,0.064,0.008220882494097576,0,
 qos,1,video,3.9999,0.003801118914365408,0,
+qos,1,voip,0.064,0.0497618641118324,0,
+qos,1,video,3.9998,0.012777753535752995,0,
