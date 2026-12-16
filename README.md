@@ -85,3 +85,19 @@ In these runs, QoS improved the measured VoIP and video results while bulk TCP t
 
 The experiment runs inside a VM, so timings may differ from those on a physical network. All functions run on one gateway; they are not deployed as separate containerized VNFs. The results cover one link rate and one traffic mix. Loss can still occur under netem impairment or overload.
 
+
+## Tuning observations
+
+Single 60-second QoS runs. Historical bulk leaf settings were not recorded in these CSV files.
+
+| Run | VoIP jitter ms | VoIP loss % | Video jitter ms | Video loss % | Bulk Mbit/s |
+|---|---:|---:|---:|---:|---:|
+| tuned4 | 0.044 | 0.000 | 1.381 | 2.413 | 3.616 |
+| video4 | 0.406 | 5.100 | 3.699 | 0.816 | 4.663 |
+
+Current HTB rates: VoIP 1, video 3, bulk 1 Mbit/s; all ceilings 10 Mbit/s. A saved configuration also used a 5 Mbit/s bulk ceiling. The exact historical configuration and leaf queue for each run could not be verified.
+
+
+## Ping class validation
+
+An isolated ping test sent 10 ICMP packets. The DSCP EF marking rule and HTB class `1:10` each counted 10 packets. All pings succeeded. See [validation evidence](results/ping_class_validation.txt).
