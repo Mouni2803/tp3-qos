@@ -1,0 +1,31 @@
+class htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 24273257 bytes 17142 pkt (dropped 0, overlimits 5954 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 5902 borrowed: 0 giants: 0
+ tokens: 19175 ctokens: 19175
+
+class htb 1:10 parent 1:1 prio 0 rate 1Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 209832 bytes 1090 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1090 borrowed: 0 giants: 0
+ tokens: 174750 ctokens: 17475
+
+class htb 1:20 parent 1:1 prio 1 rate 3Mbit ceil 10Mbit burst 1599b cburst 1600b 
+ Sent 10175256 bytes 6830 pkt (dropped 0, overlimits 909 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 4899 borrowed: 1931 giants: 0
+ tokens: 4572 ctokens: 1375
+
+class htb 1:30 parent 1:1 prio 2 rate 1Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 13888169 bytes 9222 pkt (dropped 0, overlimits 4412 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 921 borrowed: 3971 giants: 0
+ tokens: 191750 ctokens: 19175
+
+
+filter protocol ip pref 1 u32 chain 0 
+filter protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:10 not_in_hw 
+  match 00b80000/00fc0000 at 0
+filter protocol ip pref 1 u32 chain 0 fh 800::801 order 2049 key ht 800 bkt 0 flowid 1:20 not_in_hw 
+  match 00880000/00fc0000 at 0
