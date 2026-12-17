@@ -167,7 +167,7 @@ The figures and summary tables used in the report are produced from the saved CS
 python3 scripts/make_report_figures.py
 ```
 
-It writes the PNG figures and `summary_tables.md` to `results/figures/`. The older script `scripts/plot_results.py` only draws the 60-second comparison plot (`results/baseline_vs_qos_60s.png`), and the load-sweep plots are also stored in `results/final_sweep/`.
+It writes the PNG figures and summary_tables.md to results/figures/. The older script scripts/plot_results.py regenerates the 30-second and 60-second comparison plots and the load-sweep plots in results/final_sweep/.
 
 ## Final tests (RTT, load sweep, netem)
 
