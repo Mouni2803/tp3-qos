@@ -139,3 +139,30 @@ Client egress: 20 ms delay, 5 ms jitter and 1% loss.
 |---|---:|---:|---:|
 | baseline | 39.551 ± 1.852 | 0.912 ± 0.015 | 5.219 ± 0.084 |
 | qos | 20.281 ± 0.219 | 1.028 ± 0.104 | 5.116 ± 0.177 |
+
+## Results and report mapping
+
+| Location | Report section | Contents |
+|---|---|---|
+| `results/*_5runs_30s*.csv` | 6.1 | Main 30 s comparison |
+| `results/*_5runs_60s*.csv` | 6.1-6.2 | Extended comparison and loss analysis |
+| `results/final_rtt/` | 6.3 | RTT measurements |
+| `results/final_sweep/` | 6.4 | Video load sweep and plots |
+| `results/final_netem/` | 6.5 | Repeated netem measurements |
+| `results/*_5runs_30s_realtime.csv` | 6.6 | Realtime control |
+| `results/tuned4_qos_1runs_60s.csv`, `results/video4_qos_1runs_60s.csv` | 6.7 | Historical tuning |
+| `results/firewall_validation.txt` | Appendix A | Firewall validation |
+| `results/ping_class_validation.txt` | 4.3 | Classification validation |
+| `archive/` | Historical work | Earlier scripts and results |
+
+The historical \`results/qos_1runs_60s.csv\` contains three separate
+single-run experiments appended to the same file. It should not be
+treated as a controlled three-run comparison.
+
+The 60-second comparison plot can be regenerated with:
+
+\`\`\`bash
+python3 scripts/plot_results.py
+\`\`\`
+
+The video sweep plots are stored in \`results/final_sweep/\`.
