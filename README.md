@@ -155,14 +155,25 @@ Client egress: 20 ms delay, 5 ms jitter and 1% loss.
 | `results/ping_class_validation.txt` | 4.3 | Classification validation |
 | `archive/` | Historical work | Earlier scripts and results |
 
-The historical \`results/qos_1runs_60s.csv\` contains three separate
+The historical `results/qos_1runs_60s.csv` contains three separate
 single-run experiments appended to the same file. It should not be
 treated as a controlled three-run comparison.
 
-The 60-second comparison plot can be regenerated with:
+## Regenerating the figures and tables
 
-\`\`\`bash
-python3 scripts/plot_results.py
-\`\`\`
+The figures and summary tables used in the report are produced from the saved CSV and class-counter files (no `sudo` needed):
 
-The video sweep plots are stored in \`results/final_sweep/\`.
+```bash
+python3 scripts/make_report_figures.py
+```
+
+It writes the PNG figures and `summary_tables.md` to `results/figures/`. The older script `scripts/plot_results.py` only draws the 60-second comparison plot (`results/baseline_vs_qos_60s.png`), and the load-sweep plots are also stored in `results/final_sweep/`.
+
+## Final tests (RTT, load sweep, netem)
+
+Each command creates a new `results/final_*` directory and refuses to overwrite an existing one, so move the old directory first.
+
+```bash
+sudo mn -c
+sudo python3 scripts/run_pending_tests.py rtt      # or: sweep, netem
+```
