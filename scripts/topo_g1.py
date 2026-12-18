@@ -49,6 +49,8 @@ def run():
     g1.cmd('ip addr flush dev g1-eth1')
     g1.cmd('ip addr add 10.0.4.1/24 dev g1-eth0')
     g1.cmd('ip addr add 10.0.5.1/24 dev g1-eth1')
+    g1.intf('g1-eth0').ip = '10.0.4.1'
+    g1.intf('g1-eth1').ip = '10.0.5.1'
     g1.cmd('sysctl -w net.ipv4.ip_forward=1')
 
     for host in ('h1', 'h2', 'h3'):
